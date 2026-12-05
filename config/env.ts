@@ -60,12 +60,28 @@ const envSchema = z
         error:
           'STRIPE_WEBHOOK_SECRET is missing (whsec_... from stripe listen)',
       }),
+    // Vercel Blob (uploaded images). BLOB_READ_WRITE_TOKEN is set by the Blob
+    // integration; BLOB_PUBLIC_URL is the store's public base URL.
+    BLOB_READ_WRITE_TOKEN: z.string().optional(),
+    BLOB_PUBLIC_URL: z
+      .string()
+      .pipe(z.url({ error: 'BLOB_PUBLIC_URL is not a valid URL', abort: true }))
+      .refine((url) => url.startsWith('https://') && !url.endsWith('/'), {
+        error:
+          'BLOB_PUBLIC_URL must start with https:// and not end with a slash',
+      })
+      .optional(),
     TRUST_PROXY: z
       .string()
       .regex(/^\d*$/, {
         error: 'TRUST_PROXY must be a whole number of proxy hops (e.g. 1)',
       })
       .optional(),
+  })
+  .refine((env) => !env.BLOB_READ_WRITE_TOKEN || Boolean(env.BLOB_PUBLIC_URL), {
+    error:
+      'BLOB_PUBLIC_URL is missing (needed with BLOB_READ_WRITE_TOKEN, e.g. https://<store>.public.blob.vercel-storage.com)',
+    when: () => true,
   })
   .refine(
     (env) => {

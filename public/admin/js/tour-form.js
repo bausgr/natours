@@ -3,6 +3,7 @@
 // server resizes them and checks that they really are images).
 import { api, ApiError } from './api.js';
 import { $, $$, confirmDialog, esc } from './ui.js';
+import { downscale } from './image.js';
 
 const form = $('#tour-form');
 const tourId = form.dataset.tourId; // '' = new tour
@@ -176,8 +177,8 @@ form.addEventListener('submit', async (e) => {
     const gallery = [...form.elements.images.files];
     if (cover || gallery.length) {
       const data = new FormData();
-      if (cover) data.append('imageCover', cover);
-      gallery.forEach((file) => data.append('images', file));
+      if (cover) data.append('imageCover', await downscale(cover));
+      for (const file of gallery) data.append('images', await downscale(file));
       try {
         await api(`/tours/${savedId}`, { method: 'PATCH', body: data });
       } catch (err) {

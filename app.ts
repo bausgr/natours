@@ -26,6 +26,7 @@ import compression from 'compression';
 import AppError from './utils/appError.js';
 import globalErrorHandler from './controllers/errorController.js';
 import { allowedOrigins, checkEnv } from './config/env.js';
+import { blobImageUrl } from './utils/imageStorage.js';
 
 import tourRouter from './routes/tourRoutes.js';
 import userRouter from './routes/userRoutes.js';
@@ -75,6 +76,17 @@ app.options('*', cors(corsOptions));
 app.use(
   express.static(path.join(import.meta.dirname, 'public'), { redirect: false }),
 );
+
+// Uploaded images live in Vercel Blob (utils/imageStorage.ts): when no static
+// file matches, /img/<users|tours>/<file> (an uploaded name, see imageStorage)
+// is sent to the Blob URL. Cached for a day only: the redirect is also cached
+// when its target is missing, so a year would keep a broken image broken.
+app.get('/img/:folder/:file', (req, res, next) => {
+  const url = blobImageUrl(req.params.folder, req.params.file);
+  if (!url) return next();
+  res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');
+  res.redirect(302, url);
+});
 
 ////////////////////////////////////// 1) GLOBAL MIDDLEWARE  //////////////////////////////////////
 
