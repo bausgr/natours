@@ -1,0 +1,24 @@
+mixin navItem(link, text, icon, active)
+  li(class=`${active ? 'side-nav--active' : ''}`)
+    a(href=`${link}`)
+      svg
+       use(xlink:href=`/img/icons.svg#icon-${icon}`)
+      | #{text}
+
+//- Side menu of the account pages. active: 'settings' | 'bookings' | 'reviews'
+mixin accountNav(active)
+  nav.user-view__menu
+    ul.side-nav
+      +navItem('/me', 'Settings', 'settings', active === 'settings')
+      +navItem('/my-tours', 'My bookings', 'briefcase', active === 'bookings')
+      +navItem('/my-reviews', 'My reviews', 'star', active === 'reviews')
+      +navItem('/billing', 'Billing', 'credit-card', active === 'billing')
+
+    - if (user.role === 'admin')
+      .admin-nav
+        h5.admin-nav__heading Admin
+        ul.side-nav
+          +navItem('/admin/tours', 'Manage tours', 'map')
+          +navItem('/admin/users', 'Manage users', 'users')
+          +navItem('/admin/reviews', 'Manage reviews', 'star')
+          +navItem('/admin/bookings', 'Manage bookings', 'briefcase')

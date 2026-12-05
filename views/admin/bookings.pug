@@ -1,0 +1,10 @@
+extends _layout
+include _list
+
+block content
+  +listShell({ caption: 'Bookings', columns: ['Tour', 'User', 'Price', 'Status', 'Date'], newLabel: 'New booking' })
+    +searchBox('Tour, user name or email')
+    +filterSelect('paid', 'Status', [['', 'All'], ['true', 'Paid'], ['false', 'Unpaid']])
+
+block scripts
+  script(type='module' src='/admin/js/bookings.js')

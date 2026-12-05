@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit tour | Natours Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { 50:'#effaf2',100:'#d7f2df',200:'#b1e5c2',300:'#7dd493',400:'#55c57a',500:'#2fa95b',600:'#238a49',700:'#1d6e3c',800:'#1b5732',900:'#17472b' } }
+} } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  .nav-link[aria-current="page"] { background:#1e293b; color:#fff; box-shadow: inset 3px 0 0 #7dd493; }
+  :focus-visible { outline: 3px solid #7dd493; outline-offset: 2px; }
+  main :focus-visible { outline-color: #1d6e3c; }
+</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 antialiased">
+<div class="flex min-h-screen">
+  <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-slate-900 text-slate-300 lg:flex" aria-label="Main navigation">
+    <div class="flex h-16 items-center gap-3 px-5 text-white"><i class="fa-solid fa-mountain-sun text-xl text-brand-300" aria-hidden="true"></i><span class="text-lg font-semibold">Natours <span class="font-normal text-slate-400">Admin</span></span></div>
+    <nav class="flex-1 space-y-1 px-3 py-4 text-sm">
+      <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-gauge w-5 text-center" aria-hidden="true"></i>Dashboard</a>
+      <p class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Manage</p>
+      <a href="tour-edit.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white" aria-current="page"><i class="fa-solid fa-map w-5 text-center" aria-hidden="true"></i>Tours</a>
+      <a href="users.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>Users</a>
+      <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-star w-5 text-center" aria-hidden="true"></i>Reviews</a>
+      <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-ticket w-5 text-center" aria-hidden="true"></i>Bookings</a>
+    </nav>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+      <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars text-lg" aria-hidden="true"></i></button>
+      <h1 class="text-lg font-semibold">Edit tour</h1>
+      <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white" aria-label="Account menu">JS</button>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6">
+      <p class="mb-4 text-sm"><a href="#" class="font-medium text-brand-700 hover:underline"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to tours</a></p>
+      <form class="mx-auto max-w-4xl space-y-6" novalidate>
+        <fieldset class="rounded-xl border border-slate-200 bg-white p-5">
+          <legend class="px-2 text-base font-semibold">Basics</legend>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label for="name" class="mb-1 block text-sm font-medium">Name</label><input id="name" value="The Forest Hiker" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><p class="mt-1 text-sm text-slate-600">10–40 characters. The slug stays the same on rename.</p></div>
+            <div><label for="dur" class="mb-1 block text-sm font-medium">Duration (days)</label><input id="dur" type="number" value="5" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+            <div><label for="grp" class="mb-1 block text-sm font-medium">Max group size</label><input id="grp" type="number" value="25" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+            <div><label for="dif" class="mb-1 block text-sm font-medium">Difficulty</label><select id="dif" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option>easy</option><option>medium</option><option>difficult</option></select></div>
+            <div><label for="price" class="mb-1 block text-sm font-medium">Price ($)</label><input id="price" type="number" value="397" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+            <div><label for="disc" class="mb-1 block text-sm font-medium">Discount ($)</label><input id="disc" type="number" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+            <div class="flex items-end"><label class="flex items-center gap-2 text-sm font-medium"><input type="checkbox" class="h-5 w-5 rounded border-slate-400 text-brand-700"> Secret tour (hidden from the public site)</label></div>
+            <div class="sm:col-span-2"><label for="sum" class="mb-1 block text-sm font-medium">Summary</label><textarea id="sum" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">Breathtaking hike through the Canadian Banff National Park</textarea></div>
+            <div class="sm:col-span-2"><label for="desc" class="mb-1 block text-sm font-medium">Description</label><textarea id="desc" rows="4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-xl border border-slate-200 bg-white p-5">
+          <legend class="px-2 text-base font-semibold">Images and dates</legend>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="cover" class="mb-1 block text-sm font-medium">Cover image</label><input id="cover" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium"><p class="mt-1 text-sm text-slate-600">Current: tour-1-cover.jpg · max 4 MB</p></div>
+            <div><label for="imgs" class="mb-1 block text-sm font-medium">Gallery (3 images)</label><input id="imgs" type="file" accept="image/*" multiple class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium"></div>
+            <div class="sm:col-span-2"><label for="dates" class="mb-1 block text-sm font-medium">Start dates <span class="font-normal text-slate-600">(one per line)</span></label><textarea id="dates" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm">2026-04-25
+2026-07-20</textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-xl border border-slate-200 bg-white p-5">
+          <legend class="px-2 text-base font-semibold">Locations and guides</legend>
+          <div class="space-y-3">
+            <div class="grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-[1fr_1fr_1fr_5rem_auto] sm:items-end">
+              <div><label for="l1" class="mb-1 block text-sm font-medium">Address</label><input id="l1" value="Banff, Alberta" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div>
+              <div><label for="l1a" class="mb-1 block text-sm font-medium">Latitude</label><input id="l1a" value="51.17" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div>
+              <div><label for="l1b" class="mb-1 block text-sm font-medium">Longitude</label><input id="l1b" value="-115.57" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div>
+              <div><label for="l1d" class="mb-1 block text-sm font-medium">Day</label><input id="l1d" type="number" value="1" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div>
+              <button type="button" class="rounded-lg p-2.5 text-rose-700 hover:bg-rose-50" aria-label="Remove location 1"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+            </div>
+            <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add location</button>
+          </div>
+          <div class="mt-5"><label for="guides" class="mb-1 block text-sm font-medium">Guides</label>
+            <select id="guides" multiple size="4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option selected>Laura Wilson (lead-guide)</option><option selected>Steve Smith (guide)</option><option>Kate Morrison (guide)</option></select>
+            <p class="mt-1 text-sm text-slate-600">Ctrl/Cmd+click to select several.</p></div>
+        </fieldset>
+
+        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-300 px-4 py-2.5 text-sm font-medium text-rose-800 hover:bg-rose-50"><i class="fa-solid fa-trash" aria-hidden="true"></i>Delete tour</button>
+          <div class="flex gap-3"><button type="button" class="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 sm:flex-none">Cancel</button><button type="submit" class="flex-1 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 sm:flex-none">Save tour</button></div>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

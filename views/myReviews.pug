@@ -1,0 +1,67 @@
+extends base
+include _accountNav
+
+mixin stars(rating)
+  .reviews__rating
+    each star in [1, 2, 3, 4, 5]
+      svg.reviews__star(class=`reviews__star--${rating >= star ? 'active' : 'inactive'}`)
+        use(xlink:href='/img/icons.svg#icon-star')
+
+mixin ratingSelect(id, selected)
+  select.form__input(id=id, name='rating', required)
+    //- a stored fractional rating (admin can set 4.5) stays selectable
+    if selected && !Number.isInteger(selected)
+      option(value=selected, selected)= `${selected}`
+    each n in [5, 4, 3, 2, 1]
+      option(value=n, selected=selected === n)= `${n} - ${['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][n]}`
+
+block content
+  main.main
+    .user-view
+      +accountNav('reviews')
+
+      .user-view__content
+        .user-view__form-container.my-reviews
+          h2.heading-secondary.ma-bt-md Your reviews
+          if !reviews.length
+            p.my-reviews__empty You have not written any reviews yet.
+          each r in reviews
+            article.my-review(data-review-id=r.id)
+              h3.my-review__tour
+                a(href=`/tour/${r.tour.slug}`)= r.tour.name
+              .my-review__view
+                if r.rating
+                  +stars(r.rating)
+                p.my-review__text= r.review
+                .my-review__actions
+                  button.btn.btn--small.btn--green(type='button', data-action='edit') Edit
+                  button.btn.btn--small.btn--danger(type='button', data-action='delete') Delete
+              form.form.my-review__form(data-form='edit', hidden)
+                .form__group
+                  label.form__label(for=`rating-${r.id}`) Rating
+                  +ratingSelect(`rating-${r.id}`, r.rating)
+                .form__group
+                  label.form__label(for=`text-${r.id}`) Your review
+                  textarea.form__input.my-review__textarea(id=`text-${r.id}`, name='review', required, rows='4')= r.review
+                .my-review__actions
+                  button.btn.btn--small.btn--green(type='submit') Save
+                  button.btn.btn--small.btn--grey(type='button', data-action='cancel') Cancel
+
+        .line &nbsp;
+        .user-view__form-container.my-reviews
+          h2.heading-secondary.ma-bt-md Tours you can review
+          if !toReview.length
+            p.my-reviews__empty Tours you have booked and not reviewed yet appear here.
+          each t in toReview
+            article.my-review
+              h3.my-review__tour
+                a(href=`/tour/${t.slug}`)= t.name
+              form.form.my-review__form(data-form='new', data-tour-id=t.id)
+                .form__group
+                  label.form__label(for=`new-rating-${t.id}`) Rating
+                  +ratingSelect(`new-rating-${t.id}`, 5)
+                .form__group
+                  label.form__label(for=`new-text-${t.id}`) Your review
+                  textarea.form__input.my-review__textarea(id=`new-text-${t.id}`, name='review', required, rows='4')
+                .my-review__actions
+                  button.btn.btn--small.btn--green(type='submit') Submit review

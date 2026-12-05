@@ -1,0 +1,11 @@
+extends _layout
+include _list
+
+block content
+  +listShell({ caption: 'Tours', columns: ['Tour', 'Difficulty', 'Price', 'Rating', 'Visibility'], newLabel: 'New tour', newHref: '/admin/tours/new' })
+    +searchBox('Tour name or summary')
+    +filterSelect('difficulty', 'Difficulty', [['', 'All'], ['easy', 'easy'], ['medium', 'medium'], ['difficult', 'difficult']])
+    +filterSelect('secretTour', 'Visibility', [['', 'All'], ['false', 'Public'], ['true', 'Secret']])
+
+block scripts
+  script(type='module' src='/admin/js/tours.js')

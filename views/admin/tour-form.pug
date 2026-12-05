@@ -1,0 +1,95 @@
+extends _layout
+
+mixin input(id, label, opts)
+  - opts = opts || {}
+  div(class=opts.span ? 'sm:col-span-2' : '')
+    label.mb-1.block.text-sm.font-medium(for=id)= label
+    input.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(
+      id=id,
+      name=id,
+      type=opts.type || 'text',
+      step=opts.step,
+      min=opts.min,
+      aria-describedby=opts.help ? id + '-help' : false
+    )
+    if opts.help
+      p.mt-1.text-sm.text-slate-600(id=id + '-help')= opts.help
+
+block content
+  p.text-sm
+    a.font-medium.text-brand-700(href='/admin/tours' class='hover:underline')
+      i.fa-solid.fa-arrow-left(aria-hidden='true')
+      |  Back to tours
+  form#tour-form.mx-auto.max-w-4xl.space-y-6(novalidate data-tour-id=tourId)
+    #form-error.hidden.rounded-lg.border.border-rose-300.bg-rose-50.px-4.py-3.text-sm.text-rose-900(role='alert' tabindex='-1')
+
+    fieldset.rounded-xl.border.border-slate-200.bg-white.p-5
+      legend.px-2.text-base.font-semibold Basics
+      .grid.gap-4(class='sm:grid-cols-2')
+        +input('name', 'Name', { span: true, help: '10–40 characters. The web address (slug) stays the same when you rename a tour.' })
+        +input('duration', 'Duration (days)', { type: 'number', min: 1 })
+        +input('maxGroupSize', 'Max group size', { type: 'number', min: 1 })
+        div
+          label.mb-1.block.text-sm.font-medium(for='difficulty') Difficulty
+          select#difficulty.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(name='difficulty')
+            option(value='easy') easy
+            option(value='medium') medium
+            option(value='difficult') difficult
+        +input('price', 'Price ($)', { type: 'number', step: '0.01', min: 0.5, help: 'At least 0.50 (Stripe minimum).' })
+        +input('priceDiscount', 'Discount ($)', { type: 'number', step: '0.01', min: 0, help: 'Must be below the price. Leave empty for none.' })
+        .flex.items-end
+          label.flex.items-center.gap-2.text-sm.font-medium
+            input#secretTour.h-5.w-5.rounded.border-slate-400(type='checkbox' name='secretTour')
+            | Secret tour (hidden from the public site)
+        div(class='sm:col-span-2')
+          label.mb-1.block.text-sm.font-medium(for='summary') Summary
+          textarea#summary.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(name='summary' rows='2')
+        div(class='sm:col-span-2')
+          label.mb-1.block.text-sm.font-medium(for='description') Description
+          textarea#description.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(name='description' rows='4')
+
+    fieldset.rounded-xl.border.border-slate-200.bg-white.p-5
+      legend.px-2.text-base.font-semibold Images and dates
+      .grid.gap-4(class='sm:grid-cols-2')
+        div
+          label.mb-1.block.text-sm.font-medium(for='imageCover') Cover image
+          input#imageCover.block.w-full.text-sm(type='file' name='imageCover' accept='image/*' aria-describedby='cover-help' class='file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium')
+          p#cover-help.mt-1.text-sm.text-slate-600 JPEG, PNG, WebP or GIF, max 4 MB. Empty keeps the current cover.
+        div
+          label.mb-1.block.text-sm.font-medium(for='images') Gallery (up to 3 images)
+          input#images.block.w-full.text-sm(type='file' name='images' accept='image/*' multiple aria-describedby='gallery-help' class='file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium')
+          p#gallery-help.mt-1.text-sm.text-slate-600 Choosing images replaces the current gallery.
+        div(class='sm:col-span-2')
+          label.mb-1.block.text-sm.font-medium(for='startDates') Start dates
+          textarea#startDates.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.font-mono.text-sm(name='startDates' rows='3' aria-describedby='dates-help')
+          p#dates-help.mt-1.text-sm.text-slate-600 One per line, for example 2027-04-25T09:00:00.000Z or 2027-04-25.
+
+    fieldset.rounded-xl.border.border-slate-200.bg-white.p-5
+      legend.px-2.text-base.font-semibold Start location
+      .grid.gap-4(class='sm:grid-cols-2')
+        +input('startAddress', 'Address')
+        +input('startDescription', 'Description')
+        +input('startLat', 'Latitude', { type: 'number', step: 'any', help: 'Latitude and longitude are both needed.' })
+        +input('startLng', 'Longitude', { type: 'number', step: 'any' })
+
+    fieldset.rounded-xl.border.border-slate-200.bg-white.p-5
+      legend.px-2.text-base.font-semibold Stops and guides
+      #locations.space-y-3
+      button#add-location.mt-3.inline-flex.items-center.gap-2.rounded-lg.border.border-slate-300.px-3.py-2.text-sm.font-medium(type='button' class='hover:bg-slate-50')
+        i.fa-solid.fa-plus(aria-hidden='true')
+        | Add stop
+      fieldset.mt-5
+        legend.mb-1.text-sm.font-medium Guides
+        #guides.grid.gap-2(class='sm:grid-cols-2')
+        p#guides-empty.hidden.text-sm.text-slate-600 No guides yet. Give a user the role guide or lead-guide first.
+
+    .flex.flex-col-reverse.gap-3(class='sm:flex-row sm:items-center sm:justify-between')
+      button#delete-tour.hidden.items-center.justify-center.gap-2.rounded-lg.border.border-rose-300.px-4.text-sm.font-medium.text-rose-800(type='button' class='py-2.5 hover:bg-rose-50')
+        i.fa-solid.fa-trash(aria-hidden='true')
+        | Delete tour
+      .flex.gap-3
+        a.flex-1.rounded-lg.border.border-slate-300.px-4.text-center.text-sm.font-medium(href='/admin/tours' class='py-2.5 hover:bg-slate-50 sm:flex-none') Cancel
+        button#save.flex-1.rounded-lg.bg-brand-700.px-4.text-sm.font-semibold.text-white(type='submit' class='py-2.5 hover:bg-brand-800 sm:flex-none') Save tour
+
+block scripts
+  script(type='module' src='/admin/js/tour-form.js')

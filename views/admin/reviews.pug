@@ -1,0 +1,9 @@
+extends _layout
+include _list
+
+block content
+  +listShell({ caption: 'Reviews', columns: ['Review', 'Tour', 'Author', 'Rating'], newLabel: 'New review' })
+    +searchBox('Review text, tour or author')
+
+block scripts
+  script(type='module' src='/admin/js/reviews.js')

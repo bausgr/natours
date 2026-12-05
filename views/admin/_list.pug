@@ -1,0 +1,59 @@
+//- Shared frame of the list pages: filters, table, pager, create/edit dialog.
+//- Filter controls carry data-filter="<query param>"; public/admin/js/crud.js
+//- reads them and fills #rows, #pager and #empty.
+
+mixin searchBox(placeholder)
+  div(class='sm:w-72')
+    label.mb-1.block.text-sm.font-medium.text-slate-700(for='filter-q') Search
+    input#filter-q.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(
+      type='search',
+      data-filter='q',
+      placeholder=placeholder,
+      maxlength='100',
+      class='placeholder:text-slate-500'
+    )
+
+//- options: [[value, label], ...]; the first option is the "all" entry
+mixin filterSelect(param, label, options)
+  div
+    label.mb-1.block.text-sm.font-medium.text-slate-700(for='filter-' + param)= label
+    select.w-full.rounded-lg.border.border-slate-300.bg-white.px-3.py-2.text-sm(
+      id='filter-' + param,
+      data-filter=param,
+      class='sm:w-44'
+    )
+      each o in options
+        option(value=o[0])= o[1]
+
+//- opts: { caption, columns: [..], newLabel, newHref? }
+mixin listShell(opts)
+  .flex.flex-col.gap-3(class='sm:flex-row sm:items-end sm:justify-between')
+    .flex.flex-1.flex-col.gap-3(class='sm:flex-row sm:items-end')
+      block
+    if opts.newHref
+      a#new-btn.inline-flex.items-center.justify-center.gap-2.rounded-lg.bg-brand-700.text-sm.font-semibold.text-white(
+        href=opts.newHref,
+        class='px-4 py-2.5 hover:bg-brand-800'
+      )
+        i.fa-solid.fa-plus(aria-hidden='true')
+        | #{opts.newLabel}
+    else
+      button#new-btn.inline-flex.items-center.justify-center.gap-2.rounded-lg.bg-brand-700.text-sm.font-semibold.text-white(
+        type='button',
+        class='px-4 py-2.5 hover:bg-brand-800'
+      )
+        i.fa-solid.fa-plus(aria-hidden='true')
+        | #{opts.newLabel}
+  #list-error.hidden.rounded-lg.border.border-rose-300.bg-rose-50.px-4.py-3.text-sm.text-rose-900(role='alert')
+  .overflow-x-auto.rounded-xl.border.border-slate-200.bg-white
+    table.w-full.text-left.text-sm
+      caption.sr-only= opts.caption
+      thead.bg-slate-50.text-xs.uppercase.tracking-wide.text-slate-600
+        tr
+          each col in opts.columns
+            th.px-5.py-3(scope='col')= col
+          th.px-5.py-3.text-right(scope='col') Actions
+      tbody#rows.divide-y.divide-slate-100
+    #empty.hidden.px-5.py-10.text-center.text-sm.text-slate-600 Nothing found.
+    nav#pager.flex.items-center.justify-between.border-t.border-slate-200.px-5.py-3(aria-label='Pagination')
+  dialog#form-dialog

@@ -1,0 +1,11 @@
+extends _layout
+include _list
+
+block content
+  +listShell({ caption: 'Users', columns: ['User', 'Role', 'Status'], newLabel: 'New user' })
+    +searchBox('Name or email')
+    +filterSelect('role', 'Role', [['', 'All roles'], ['admin', 'admin'], ['lead-guide', 'lead-guide'], ['guide', 'guide'], ['user', 'user']])
+    +filterSelect('active', 'Status', [['', 'All'], ['true', 'Active'], ['false', 'Inactive']])
+
+block scripts
+  script(type='module' src='/admin/js/users.js')

@@ -1,0 +1,48 @@
+extends base
+
+include _accountNav
+
+block content
+  main.main
+    .user-view
+      +accountNav('settings')
+
+      .user-view__content
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Your account settings
+          //- UPDATE DATA FROM FORM WITHOUT API
+          //- form.form.form-user-data(action='/submit-user-data' method='POST' enctype='multipart/form-data')
+          //- UPDATE DATA FROM FORM WITH API
+          form.form.form-user-data
+            .form__group
+              label.form__label(for='name') Name
+              input#name.form__input(type='text', value=`${user.name}`, required, name='name', autocomplete='name')
+            .form__group
+              label.form__label(for='email') Email address
+              input#email.form__input(type='email', value=`${user.email}`, required, name='email', autocomplete='email')
+            .form__group.ma-bt-md
+              label.form__label(for='email-password') Current password (only needed to change your email address)
+              input#email-password.form__input(type='password', placeholder='••••••••', name='passwordCurrent', autocomplete='current-password')
+            .form__group.form__photo-upload
+              img.form__user-photo(src=`/img/users/${user.photo}`, alt=`Photo of ${user.name}`)
+              input.form__upload(type='file', accept='image/*', id='photo', name='photo')
+              label.form__label(for='photo') Choose new photo:
+            .form__group.right
+              button.btn.btn--small.btn--green Save settings
+        .line &nbsp;
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Password change
+          form.form.form-user-password
+            .form__group
+              label.form__label(for='password-current') Current password
+              input#password-current.form__input(type='password', placeholder='••••••••', required, minlength='8', autocomplete='current-password')
+            .form__group
+              label.form__label(for='password') New password
+              input#password.form__input(type='password', placeholder='••••••••', required, minlength='8', autocomplete='new-password')
+            .form__group.ma-bt-lg
+              label.form__label(for='password-confirm') Confirm password
+              input#password-confirm.form__input(type='password', placeholder='••••••••', required, minlength='8', autocomplete='new-password')
+            .form__group.right
+              button.btn.btn--small.btn--green.btn--save-password Save password
+
+

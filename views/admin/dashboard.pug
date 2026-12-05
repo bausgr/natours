@@ -1,0 +1,45 @@
+extends _layout
+
+mixin kpi(id, label, icon)
+  .rounded-xl.border.border-slate-200.bg-white.p-5
+    .flex.items-center.justify-between
+      p.text-sm.font-medium.text-slate-600= label
+      span.flex.h-9.w-9.items-center.justify-center.rounded-lg.bg-brand-100.text-brand-800
+        i.fa-solid(class=icon aria-hidden='true')
+    p.mt-3.text-3xl.font-bold(id=id + '-value') –
+    p.mt-1.text-sm.text-slate-600(id=id + '-note')
+
+block content
+  #stats-error.hidden.rounded-lg.border.border-rose-300.bg-rose-50.px-4.py-3.text-sm.text-rose-900(role='alert')
+  section.grid.grid-cols-1.gap-4(aria-label='Key figures' class='sm:grid-cols-2 xl:grid-cols-4')
+    +kpi('tours', 'Tours', 'fa-map')
+    +kpi('users', 'Users', 'fa-users')
+    +kpi('reviews', 'Reviews', 'fa-star')
+    +kpi('revenue', 'Revenue (paid)', 'fa-dollar-sign')
+  .grid.gap-6(class='xl:grid-cols-3')
+    section.rounded-xl.border.border-slate-200.bg-white(aria-labelledby='rb' class='xl:col-span-2')
+      .flex.items-center.justify-between.border-b.border-slate-200.px-5.py-4
+        h2#rb.font-semibold Recent bookings
+        a.text-sm.font-medium.text-brand-700(href='/admin/bookings' class='hover:underline') View all
+      .overflow-x-auto
+        table.w-full.text-left.text-sm
+          caption.sr-only Latest bookings
+          thead.bg-slate-50.text-xs.uppercase.tracking-wide.text-slate-600
+            tr
+              th.px-5.py-3(scope='col') Tour
+              th.px-5.py-3(scope='col') User
+              th.px-5.py-3(scope='col') Price
+              th.px-5.py-3(scope='col') Status
+          tbody#recent-bookings.divide-y.divide-slate-100
+    section.rounded-xl.border.border-slate-200.bg-white(aria-labelledby='tt')
+      .border-b.border-slate-200.px-5.py-4
+        h2#tt.font-semibold Top rated tours
+      ol#top-tours.divide-y.divide-slate-100.text-sm
+  section.rounded-xl.border.border-slate-200.bg-white(aria-labelledby='rr')
+    .flex.items-center.justify-between.border-b.border-slate-200.px-5.py-4
+      h2#rr.font-semibold Latest reviews
+      a.text-sm.font-medium.text-brand-700(href='/admin/reviews' class='hover:underline') View all
+    ul#recent-reviews.divide-y.divide-slate-100.text-sm
+
+block scripts
+  script(type='module' src='/admin/js/dashboard.js')

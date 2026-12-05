@@ -1,0 +1,41 @@
+extends base
+include _accountNav
+
+mixin money(amount)
+  | $#{amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+
+block content
+  main.main
+    .user-view
+      +accountNav('billing')
+
+      .user-view__content
+        .user-view__form-container.billing
+          h2.heading-secondary.ma-bt-md Billing
+          if !bookings.length
+            p.billing__empty You have no bookings yet.
+          else
+            table.billing__table
+              caption.billing__caption Your bookings and payments
+              thead
+                tr
+                  th(scope='col') Date
+                  th(scope='col') Tour
+                  th.billing__amount(scope='col') Amount
+                  th(scope='col') Status
+              tbody
+                each b in bookings
+                  tr
+                    td= b.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+                    td
+                      a(href=`/tour/${b.tour.slug}`)= b.tour.name
+                    td.billing__amount
+                      +money(b.price)
+                    td
+                      span(class=`billing__status billing__status--${b.paid ? 'paid' : 'unpaid'}`)= b.paid ? 'Paid' : 'Unpaid'
+              tfoot
+                tr
+                  th(scope='row', colspan='2') Total paid
+                  td.billing__amount
+                    +money(total)
+                  td

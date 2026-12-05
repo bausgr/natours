@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Natours Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { 50:'#effaf2',100:'#d7f2df',200:'#b1e5c2',300:'#7dd493',400:'#55c57a',500:'#2fa95b',600:'#238a49',700:'#1d6e3c',800:'#1b5732',900:'#17472b' } }
+} } }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  .nav-link[aria-current="page"] { background:#1e293b; color:#fff; box-shadow: inset 3px 0 0 #7dd493; }
+  :focus-visible { outline: 3px solid #7dd493; outline-offset: 2px; }
+  main :focus-visible { outline-color: #1d6e3c; }
+</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-slate-900 text-slate-300 lg:flex" aria-label="Main navigation">
+    <div class="flex h-16 items-center gap-3 px-5 text-white">
+      <i class="fa-solid fa-mountain-sun text-xl text-brand-300" aria-hidden="true"></i>
+      <span class="text-lg font-semibold">Natours <span class="font-normal text-slate-400">Admin</span></span>
+    </div>
+    <nav class="flex-1 space-y-1 px-3 py-4 text-sm">
+      <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white" aria-current="page"><i class="fa-solid fa-gauge w-5 text-center" aria-hidden="true"></i>Dashboard</a>
+      <p class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Manage</p>
+      <a href="tours.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-map w-5 text-center" aria-hidden="true"></i>Tours</a>
+      <a href="users.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>Users</a>
+      <a href="reviews.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-star w-5 text-center" aria-hidden="true"></i>Reviews</a>
+      <a href="bookings.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-ticket w-5 text-center" aria-hidden="true"></i>Bookings</a>
+      <p class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Site</p>
+      <a href="/" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-arrow-up-right-from-square w-5 text-center" aria-hidden="true"></i>View website</a>
+    </nav>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+      <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+      </button>
+      <h1 class="text-lg font-semibold">Dashboard</h1>
+      <div class="flex items-center gap-3">
+        <span class="hidden text-sm text-slate-600 sm:inline">Jonas Schmedtmann</span>
+        <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white" aria-label="Account menu">JS</button>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 space-y-6 p-4 sm:p-6">
+      <!-- KPIs -->
+      <section aria-label="Key figures" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-600">Tours</p><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-800"><i class="fa-solid fa-map" aria-hidden="true"></i></span></div>
+          <p class="mt-3 text-3xl font-bold">9</p><p class="mt-1 text-sm text-slate-600">1 secret</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-600">Users</p><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-800"><i class="fa-solid fa-users" aria-hidden="true"></i></span></div>
+          <p class="mt-3 text-3xl font-bold">21</p><p class="mt-1 text-sm text-slate-600">2 inactive</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-600">Reviews</p><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-800"><i class="fa-solid fa-star" aria-hidden="true"></i></span></div>
+          <p class="mt-3 text-3xl font-bold">57</p><p class="mt-1 text-sm text-slate-600">Average rating 4.7</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-600">Revenue (paid)</p><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-800"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i></span></div>
+          <p class="mt-3 text-3xl font-bold">$24,310</p><p class="mt-1 text-sm text-slate-600">14 bookings</p>
+        </div>
+      </section>
+
+      <div class="grid gap-6 xl:grid-cols-3">
+        <!-- Recent bookings -->
+        <section class="rounded-xl border border-slate-200 bg-white xl:col-span-2" aria-labelledby="rb">
+          <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4"><h2 id="rb" class="font-semibold">Recent bookings</h2><a href="bookings.html" class="text-sm font-medium text-brand-700 underline-offset-2 hover:underline">View all</a></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Latest bookings</caption>
+              <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-600"><tr><th scope="col" class="px-5 py-3">Tour</th><th scope="col" class="px-5 py-3">User</th><th scope="col" class="px-5 py-3">Price</th><th scope="col" class="px-5 py-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="px-5 py-3 font-medium">The Forest Hiker</td><td class="px-5 py-3">Laura Wilson</td><td class="px-5 py-3">$297</td><td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/30">Paid</span></td></tr>
+                <tr><td class="px-5 py-3 font-medium">The Sea Explorer</td><td class="px-5 py-3">Aarav Gupta</td><td class="px-5 py-3">$497</td><td class="px-5 py-3"><span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900 ring-1 ring-inset ring-amber-600/30">Unpaid</span></td></tr>
+                <tr><td class="px-5 py-3 font-medium">The Snow Adventurer</td><td class="px-5 py-3">Ayla Cornell</td><td class="px-5 py-3">$997</td><td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/30">Paid</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Top tours -->
+        <section class="rounded-xl border border-slate-200 bg-white" aria-labelledby="tt">
+          <div class="border-b border-slate-200 px-5 py-4"><h2 id="tt" class="font-semibold">Top rated tours</h2></div>
+          <ol class="divide-y divide-slate-100 text-sm">
+            <li class="flex items-center justify-between px-5 py-3"><span class="font-medium">The Sea Explorer</span><span class="text-slate-700"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> 4.8 <span class="text-slate-500">(6)</span></span></li>
+            <li class="flex items-center justify-between px-5 py-3"><span class="font-medium">The Forest Hiker</span><span class="text-slate-700"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> 4.7 <span class="text-slate-500">(7)</span></span></li>
+            <li class="flex items-center justify-between px-5 py-3"><span class="font-medium">The Sports Lover</span><span class="text-slate-700"><i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i> 4.2 <span class="text-slate-500">(4)</span></span></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- Recent reviews -->
+      <section class="rounded-xl border border-slate-200 bg-white" aria-labelledby="rr">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4"><h2 id="rr" class="font-semibold">Latest reviews</h2><a href="reviews.html" class="text-sm font-medium text-brand-700 underline-offset-2 hover:underline">View all</a></div>
+        <ul class="divide-y divide-slate-100 text-sm">
+          <li class="px-5 py-3"><p class="font-medium">Laura Wilson <span class="font-normal text-slate-600">on The Forest Hiker · 5/5</span></p><p class="mt-1 text-slate-700">Amazing trip, the guides were fantastic.</p></li>
+          <li class="px-5 py-3"><p class="font-medium">Aarav Gupta <span class="font-normal text-slate-600">on The Sea Explorer · 4/5</span></p><p class="mt-1 text-slate-700">Great views, a little rushed on day two.</p></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users | Natours Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { 50:'#effaf2',100:'#d7f2df',200:'#b1e5c2',300:'#7dd493',400:'#55c57a',500:'#2fa95b',600:'#238a49',700:'#1d6e3c',800:'#1b5732',900:'#17472b' } }
+} } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  .nav-link[aria-current="page"] { background:#1e293b; color:#fff; box-shadow: inset 3px 0 0 #7dd493; }
+  :focus-visible { outline: 3px solid #7dd493; outline-offset: 2px; }
+  main :focus-visible, dialog :focus-visible { outline-color: #1d6e3c; }
+</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 antialiased">
+<div class="flex min-h-screen">
+  <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-slate-900 text-slate-300 lg:flex" aria-label="Main navigation">
+    <div class="flex h-16 items-center gap-3 px-5 text-white"><i class="fa-solid fa-mountain-sun text-xl text-brand-300" aria-hidden="true"></i><span class="text-lg font-semibold">Natours <span class="font-normal text-slate-400">Admin</span></span></div>
+    <nav class="flex-1 space-y-1 px-3 py-4 text-sm">
+      <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-gauge w-5 text-center" aria-hidden="true"></i>Dashboard</a>
+      <p class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Manage</p>
+      <a href="tour-edit.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-map w-5 text-center" aria-hidden="true"></i>Tours</a>
+      <a href="users.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white" aria-current="page"><i class="fa-solid fa-users w-5 text-center" aria-hidden="true"></i>Users</a>
+      <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-star w-5 text-center" aria-hidden="true"></i>Reviews</a>
+      <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-ticket w-5 text-center" aria-hidden="true"></i>Bookings</a>
+    </nav>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+      <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars text-lg" aria-hidden="true"></i></button>
+      <h1 class="text-lg font-semibold">Users</h1>
+      <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white" aria-label="Account menu">JS</button>
+    </header>
+
+    <main class="flex-1 space-y-4 p-4 sm:p-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex flex-1 flex-col gap-3 sm:flex-row">
+          <div class="sm:w-72"><label for="q" class="mb-1 block text-sm font-medium text-slate-700">Search</label>
+            <input id="q" type="search" placeholder="Name or email" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-500"></div>
+          <div><label for="role" class="mb-1 block text-sm font-medium text-slate-700">Role</label>
+            <select id="role" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:w-44"><option>All roles</option><option>admin</option><option>lead-guide</option><option>guide</option><option>user</option></select></div>
+          <div><label for="act" class="mb-1 block text-sm font-medium text-slate-700">Status</label>
+            <select id="act" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:w-40"><option>All</option><option>Active</option><option>Inactive</option></select></div>
+        </div>
+        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"><i class="fa-solid fa-plus" aria-hidden="true"></i>New user</button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">Users</caption>
+          <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-600"><tr><th scope="col" class="px-5 py-3">User</th><th scope="col" class="px-5 py-3">Role</th><th scope="col" class="px-5 py-3">Status</th><th scope="col" class="px-5 py-3 text-right">Actions</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="px-5 py-3"><div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">LW</span><div><p class="font-medium">Laura Wilson</p><p class="text-slate-600">laura@example.com</p></div></div></td>
+              <td class="px-5 py-3"><span class="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-900 ring-1 ring-inset ring-sky-600/30">lead-guide</span></td>
+              <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/30">Active</span></td>
+              <td class="px-5 py-3 text-right"><button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Edit Laura Wilson"><i class="fa-solid fa-pen" aria-hidden="true"></i></button><button type="button" class="rounded-lg p-2 text-rose-700 hover:bg-rose-50" aria-label="Delete Laura Wilson"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3"><div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">AG</span><div><p class="font-medium">Aarav Gupta</p><p class="text-slate-600">aarav@example.com</p></div></div></td>
+              <td class="px-5 py-3"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-800 ring-1 ring-inset ring-slate-500/30">user</span></td>
+              <td class="px-5 py-3"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-800 ring-1 ring-inset ring-slate-500/30">Inactive</span></td>
+              <td class="px-5 py-3 text-right"><button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Edit Aarav Gupta"><i class="fa-solid fa-pen" aria-hidden="true"></i></button><button type="button" class="rounded-lg p-2 text-rose-700 hover:bg-rose-50" aria-label="Delete Aarav Gupta"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="flex items-center justify-between border-t border-slate-200 px-5 py-3 text-sm" aria-label="Pagination">
+          <p class="text-slate-600">1–20 of 21</p>
+          <div class="flex gap-2"><button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-500" disabled>Previous</button><button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50">Next</button></div>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Edit dialog (shown open for the mockup) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+  <div role="dialog" aria-modal="true" aria-labelledby="dt" class="w-full max-w-lg rounded-xl bg-white shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4"><h2 id="dt" class="text-lg font-semibold">Edit user</h2><button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <form class="space-y-4 px-6 py-5" novalidate>
+      <div><label for="n" class="mb-1 block text-sm font-medium">Name</label><input id="n" value="Laura Wilson" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label for="e" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="e" value="laura@example" aria-invalid="true" aria-describedby="e-err" class="w-full rounded-lg border border-rose-600 px-3 py-2 text-sm">
+        <p id="e-err" class="mt-1 text-sm text-rose-700"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Please provide a valid email</p></div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div><label for="r" class="mb-1 block text-sm font-medium">Role</label><select id="r" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option>lead-guide</option></select></div>
+        <div><label for="a" class="mb-1 block text-sm font-medium">Status</label><select id="a" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option>Active</option></select></div>
+      </div>
+      <div><label for="p" class="mb-1 block text-sm font-medium">New password <span class="font-normal text-slate-600">(leave empty to keep)</span></label><input id="p" type="password" autocomplete="new-password" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div class="flex justify-end gap-3 border-t border-slate-200 pt-4"><button type="button" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">Cancel</button><button type="submit" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Save changes</button></div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

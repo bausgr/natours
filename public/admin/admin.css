@@ -1,0 +1,32 @@
+/* Admin panel styles that Tailwind classes can't express (the rest is Tailwind). */
+.nav-link[aria-current='page'] {
+  background: #1e293b;
+  color: #fff;
+  box-shadow: inset 3px 0 0 #7dd493;
+}
+:focus-visible {
+  outline: 3px solid #7dd493;
+  outline-offset: 2px;
+}
+main :focus-visible,
+dialog :focus-visible {
+  outline-color: #1d6e3c;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  max-width: 32rem;
+  width: calc(100% - 2rem);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25);
+  color: #0f172a;
+}
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

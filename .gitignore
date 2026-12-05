@@ -1,0 +1,20 @@
+node_modules/
+*.env
+.env*
+!.env.example
+.cache/
+.parcel-cache/
+generated/
+coverage/
+dist/
+.nuxt/
+.output/
+.vercel/
+.playwright-mcp/
+
+# user uploads made while testing (the course images are .jpg)
+public/img/users/*.jpeg
+public/img/tours/*.jpeg
+
+# scratch
+chart.jpg

@@ -1,0 +1,61 @@
+//- Admin panel shell: sidebar, top bar, toast area. Pages extend this and fill
+//- block content (and block scripts). `page` marks the active nav item.
+mixin navItem(key, href, icon, label)
+  a.nav-link.flex.items-center.gap-3.rounded-lg(
+    href=href,
+    class='px-3 py-2.5 hover:bg-slate-800 hover:text-white',
+    aria-current=(page === key ? 'page' : false)
+  )
+    i.fa-solid.w-5.text-center(class=icon aria-hidden='true')
+    | #{label}
+
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    meta(name='robots' content='noindex')
+    title #{title} | Natours Admin
+    link(rel='shortcut icon' type='image/png' href='/img/favicon.png')
+    script(src='https://cdn.tailwindcss.com')
+    script.
+      tailwind.config = { theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { 50:'#effaf2',100:'#d7f2df',200:'#b1e5c2',300:'#7dd493',400:'#55c57a',500:'#2fa95b',600:'#238a49',700:'#1d6e3c',800:'#1b5732',900:'#17472b' } }
+      } } }
+    link(rel='preconnect' href='https://fonts.googleapis.com')
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap')
+    link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css')
+    link(rel='stylesheet' href='/admin/admin.css')
+  body.bg-slate-50.font-sans.text-slate-900.antialiased
+    a.sr-only(href='#main' class='focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2') Skip to content
+    #backdrop.fixed.inset-0.z-30.hidden(class='bg-slate-900/50 lg:hidden')
+    .flex.min-h-screen
+      aside#sidebar.fixed.inset-y-0.left-0.z-40.w-64.flex-col.bg-slate-900.text-slate-300(class='hidden lg:flex' aria-label='Main navigation')
+        .flex.h-16.items-center.gap-3.px-5.text-white
+          i.fa-solid.fa-mountain-sun.text-xl.text-brand-300(aria-hidden='true')
+          span.text-lg.font-semibold Natours
+            span.font-normal.text-slate-400 Admin
+        nav.flex-1.space-y-1.px-3.py-4.text-sm
+          +navItem('dashboard', '/admin', 'fa-gauge', 'Dashboard')
+          p.px-3.pb-1.pt-4.text-xs.font-semibold.uppercase.tracking-wider.text-slate-400 Manage
+          +navItem('tours', '/admin/tours', 'fa-map', 'Tours')
+          +navItem('users', '/admin/users', 'fa-users', 'Users')
+          +navItem('reviews', '/admin/reviews', 'fa-star', 'Reviews')
+          +navItem('bookings', '/admin/bookings', 'fa-ticket', 'Bookings')
+          p.px-3.pb-1.pt-4.text-xs.font-semibold.uppercase.tracking-wider.text-slate-400 Site
+          +navItem('site', '/', 'fa-arrow-up-right-from-square', 'View website')
+
+      .flex.min-w-0.flex-1.flex-col(class='lg:pl-64')
+        header.sticky.top-0.z-30.flex.h-16.items-center.justify-between.border-b.border-slate-200.bg-white.px-4(class='sm:px-6')
+          button#menu-toggle.rounded-lg.p-2.text-slate-700(type='button' class='hover:bg-slate-100 lg:hidden' aria-label='Open navigation' aria-expanded='false' aria-controls='sidebar')
+            i.fa-solid.fa-bars.text-lg(aria-hidden='true')
+          h1.text-lg.font-semibold= title
+          .flex.items-center.gap-3
+            span.hidden.text-sm.text-slate-600(class='sm:inline')= user.name
+            button#logout.rounded-lg.border.border-slate-300.text-sm.font-medium(type='button' class='px-3 py-1.5 hover:bg-slate-50') Sign out
+        main#main.flex-1.space-y-4.p-4(class='sm:p-6' tabindex='-1')
+          block content
+    #toast.fixed.bottom-4.right-4.z-50.max-w-sm.space-y-2(role='status' aria-live='polite')
+    script(type='module' src='/admin/js/layout.js')
+    block scripts

@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "verbatimModuleSyntax": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "types": ["node"]
+  },
+  "include": [
+    "app.ts",
+    "server.ts",
+    "config",
+    "controllers",
+    "models",
+    "routes",
+    "schemas",
+    "src",
+    "types",
+    "utils",
+    "tests",
+    "dev-data/data/*.ts",
+    "prisma.config.ts",
+    "eslint.config.js",
+    "vitest.config.ts"
+  ],
+  "exclude": ["node_modules", "generated", "public"]
+}

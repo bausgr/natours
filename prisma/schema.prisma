@@ -1,0 +1,142 @@
+// Natours on PostgreSQL (Prisma 7). Replaces the Mongoose models.
+// Column names are snake_case in the database, camelCase in JavaScript.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "esm" // the app is ES modules
+}
+
+datasource db {
+  provider = "postgresql" // URL lives in prisma.config.ts (Prisma 7)
+}
+
+enum Role {
+  user
+  guide
+  lead_guide @map("lead-guide")
+  admin
+}
+
+enum Difficulty {
+  easy
+  medium
+  difficult
+}
+
+model User {
+  id                   String    @id @default(uuid())
+  name                 String
+  email                String    @unique // stored lowercase
+  photo                String    @default("default.jpg")
+  password             String // bcrypt hash
+  role                 Role      @default(user)
+  passwordChangedAt    DateTime? @map("password_changed_at")
+  passwordResetToken   String?   @map("password_reset_token") // SHA-256 of the emailed token
+  passwordResetExpires DateTime? @map("password_reset_expires")
+  active               Boolean   @default(true)
+
+  reviews  Review[]
+  guiding  TourGuide[]
+  bookings Booking[]
+
+  @@map("users")
+}
+
+model Tour {
+  id               String      @id @default(uuid())
+  name             String      @unique
+  slug             String      @unique
+  duration         Int
+  maxGroupSize     Int         @map("max_group_size")
+  difficulty       Difficulty
+  ratingsAverage   Float       @default(4.5) @map("ratings_average")
+  ratingsQuantity  Int         @default(0) @map("ratings_quantity")
+  price            Float
+  priceDiscount    Float?      @map("price_discount")
+  summary          String
+  description      String?
+  imageCover       String      @map("image_cover")
+  images           String[]
+  startDates       DateTime[]  @map("start_dates")
+  secretTour       Boolean     @default(false) @map("secret_tour")
+  createdAt        DateTime    @default(now()) @map("created_at")
+  // Start location (was GeoJSON Point; coordinates were [lng, lat])
+  startLat         Float?      @map("start_lat")
+  startLng         Float?      @map("start_lng")
+  startAddress     String?     @map("start_address")
+  startDescription String?     @map("start_description")
+
+  locations TourLocation[]
+  guides    TourGuide[]
+  reviews   Review[]
+  bookings  Booking[]
+
+  @@index([price, ratingsAverage(sort: Desc)])
+  @@map("tours")
+}
+
+model TourLocation {
+  id          String  @id @default(uuid())
+  tourId      String  @map("tour_id")
+  lat         Float
+  lng         Float
+  address     String?
+  description String?
+  day         Int?
+  sortOrder   Int     @map("sort_order")
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@index([tourId])
+  @@map("tour_locations")
+}
+
+model TourGuide {
+  tourId    String @map("tour_id")
+  userId    String @map("user_id")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([tourId, userId])
+  @@index([userId])
+  @@map("tour_guides")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  review    String
+  rating    Float?
+  createdAt DateTime @default(now()) @map("created_at")
+  tourId    String   @map("tour_id")
+  userId    String   @map("user_id")
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, userId]) // one review per user and tour
+  @@index([userId])
+  @@map("reviews")
+}
+
+// One booking per user and tour. stripeSessionId (unique) makes the Stripe
+// webhook idempotent; bookings made in the admin panel have none.
+model Booking {
+  id        String   @id @default(uuid())
+  tourId    String   @map("tour_id")
+  userId    String   @map("user_id")
+  price     Float
+  createdAt DateTime @default(now()) @map("created_at")
+  paid      Boolean  @default(true)
+  stripeSessionId String? @unique @map("stripe_session_id")
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, userId])
+  @@index([tourId])
+  @@index([userId])
+  @@map("bookings")
+}
