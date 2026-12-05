@@ -1,5 +1,6 @@
 // Where resized images are kept. On Vercel the filesystem is read-only, so
-// with BLOB_READ_WRITE_TOKEN set they go to Vercel Blob (path img/<folder>/<name>);
+// with Blob configured (BLOB_STORE_ID from the OIDC integration, or a
+// BLOB_READ_WRITE_TOKEN) they go to Vercel Blob (path img/<folder>/<name>);
 // without it (local development) they are written to public/img/<folder>.
 // Pages keep using /img/<folder>/<name>: app.ts redirects those URLs to Blob
 // when no static file exists (seed images stay static files).
@@ -16,6 +17,9 @@ const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
 const isFolder = (folder: string): folder is ImageFolder =>
   (FOLDERS as readonly string[]).includes(folder);
 
+export const blobEnabled = (): boolean =>
+  Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+
 export const saveImage = async (
   folder: ImageFolder,
   name: string,
@@ -23,7 +27,7 @@ export const saveImage = async (
 ): Promise<void> => {
   if (!SAFE_NAME.test(name)) throw new Error('Unsafe image file name');
 
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  if (blobEnabled()) {
     await put(`img/${folder}/${name}`, buffer, {
       access: 'public',
       contentType: 'image/jpeg',

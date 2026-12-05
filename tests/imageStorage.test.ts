@@ -25,6 +25,7 @@ beforeEach(() => {
   mkdir.mockReset();
   writeFile.mockReset();
   delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.BLOB_STORE_ID;
   delete process.env.BLOB_PUBLIC_URL;
 });
 afterEach(() => {
@@ -48,6 +49,13 @@ describe('saveImage', () => {
       addRandomSuffix: false,
       allowOverwrite: true,
     });
+  });
+
+  it('also uploads to Blob when only BLOB_STORE_ID is set (OIDC)', async () => {
+    process.env.BLOB_STORE_ID = 'store_abc';
+    await saveImage('tours', 'tour-1-1700000000000-1.jpeg', Buffer.from('x'));
+    expect(put).toHaveBeenCalledTimes(1);
+    expect(mkdir).not.toHaveBeenCalled();
   });
 
   it('refuses unsafe file names', async () => {
@@ -123,6 +131,11 @@ describe('checkEnv: Blob', () => {
 
   it('needs BLOB_PUBLIC_URL when the token is set', () => {
     const problems = checkEnv({ ...base, BLOB_READ_WRITE_TOKEN: 't' });
+    expect(problems.join()).toContain('BLOB_PUBLIC_URL is missing');
+  });
+
+  it('needs BLOB_PUBLIC_URL when only BLOB_STORE_ID is set', () => {
+    const problems = checkEnv({ ...base, BLOB_STORE_ID: 'store_abc' });
     expect(problems.join()).toContain('BLOB_PUBLIC_URL is missing');
   });
 
