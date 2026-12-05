@@ -3,8 +3,22 @@ import cors from 'cors';
 import express from 'express';
 import morgan from 'morgan';
 
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+// Named imports: the default imports are "not callable" in Vercel's TS build
+import {
+  crossOriginOpenerPolicy,
+  crossOriginResourcePolicy,
+  originAgentCluster,
+  referrerPolicy,
+  strictTransportSecurity,
+  xContentTypeOptions,
+  xDnsPrefetchControl,
+  xDownloadOptions,
+  xFrameOptions,
+  xPermittedCrossDomainPolicies,
+  xPoweredBy,
+  xXssProtection,
+} from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import hpp from 'hpp';
 import cookieParser from 'cookie-parser';
 import compression from 'compression';
@@ -65,7 +79,21 @@ app.use(
 ////////////////////////////////////// 1) GLOBAL MIDDLEWARE  //////////////////////////////////////
 
 // Security HTTP Headers
-app.use(helmet({ contentSecurityPolicy: false }));
+// Same set as helmet()'s defaults, with the CSP off (see CLAUDE.md)
+app.use(
+  crossOriginOpenerPolicy(),
+  crossOriginResourcePolicy(),
+  originAgentCluster(),
+  referrerPolicy(),
+  strictTransportSecurity(),
+  xContentTypeOptions(),
+  xDnsPrefetchControl(),
+  xDownloadOptions(),
+  xFrameOptions(),
+  xPermittedCrossDomainPolicies(),
+  xPoweredBy(),
+  xXssProtection(),
+);
 
 // Development logging: // Console logger (ex: GET /api/tours/ 200 21.725 ms - 14828)
 if (process.env.NODE_ENV === 'development') {
