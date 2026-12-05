@@ -19,6 +19,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "node --env-file=.env --import tsx dev-data/data/import-dev-data.ts --import",
     "postinstall": "prisma generate",
+    "vercel-build": "if [ \"$VERCEL_ENV\" = \"production\" ]; then prisma migrate deploy; fi",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.ts\" eslint.config.js"
   },

@@ -3,15 +3,29 @@ import cors from 'cors';
 import express from 'express';
 import morgan from 'morgan';
 
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+// Named imports: the default imports are "not callable" in Vercel's TS build
+import {
+  crossOriginOpenerPolicy,
+  crossOriginResourcePolicy,
+  originAgentCluster,
+  referrerPolicy,
+  strictTransportSecurity,
+  xContentTypeOptions,
+  xDnsPrefetchControl,
+  xDownloadOptions,
+  xFrameOptions,
+  xPermittedCrossDomainPolicies,
+  xPoweredBy,
+  xXssProtection,
+} from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import hpp from 'hpp';
 import cookieParser from 'cookie-parser';
 import compression from 'compression';
 
 import AppError from './utils/appError.js';
 import globalErrorHandler from './controllers/errorController.js';
-import { allowedOrigins } from './config/env.js';
+import { allowedOrigins, checkEnv } from './config/env.js';
 
 import tourRouter from './routes/tourRoutes.js';
 import userRouter from './routes/userRoutes.js';
@@ -20,6 +34,15 @@ import viewRouter from './routes/viewRoutes.js';
 import adminRouter from './routes/adminRoutes.js';
 import bookingRouter from './routes/bookingRoutes.js';
 import * as bookingController from './controllers/bookingController.js';
+
+// On Vercel this file is the entry (server.ts does not run), so check the
+// environment here and fail with a clear message in the function logs.
+if (process.env.VERCEL) {
+  const problems = checkEnv();
+  if (problems.length > 0) {
+    throw new Error(`Invalid environment:\n- ${problems.join('\n- ')}`);
+  }
+}
 
 const app = express();
 // Number of proxies in front of the app (0 locally). `true` would trust any
@@ -56,7 +79,21 @@ app.use(
 ////////////////////////////////////// 1) GLOBAL MIDDLEWARE  //////////////////////////////////////
 
 // Security HTTP Headers
-app.use(helmet({ contentSecurityPolicy: false }));
+// Same set as helmet()'s defaults, with the CSP off (see CLAUDE.md)
+app.use(
+  crossOriginOpenerPolicy(),
+  crossOriginResourcePolicy(),
+  originAgentCluster(),
+  referrerPolicy(),
+  strictTransportSecurity(),
+  xContentTypeOptions(),
+  xDnsPrefetchControl(),
+  xDownloadOptions(),
+  xFrameOptions(),
+  xPermittedCrossDomainPolicies(),
+  xPoweredBy(),
+  xXssProtection(),
+);
 
 // Development logging: // Console logger (ex: GET /api/tours/ 200 21.725 ms - 14828)
 if (process.env.NODE_ENV === 'development') {

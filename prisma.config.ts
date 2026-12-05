@@ -15,6 +15,7 @@ export default defineConfig({
   },
   datasource: {
     // Empty string (not a throw) when unset, so `prisma generate` works without it.
-    url: process.env.DATABASE_URL || '',
+    // DIRECT_URL (direct connection) is preferred for migrations when set.
+    url: process.env.DIRECT_URL || process.env.DATABASE_URL || '',
   },
 });
