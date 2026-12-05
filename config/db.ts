@@ -6,7 +6,10 @@ import type { PrismaClient } from '../generated/prisma/client.js';
 let prisma: PrismaClient | undefined;
 
 export const getPrisma = (): PrismaClient => {
-  prisma ??= createPrisma(process.env.DATABASE_URL ?? '');
+  // Vercel: the pooled URL at runtime; locally only DATABASE_URL is set
+  prisma ??= createPrisma(
+    process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL || '',
+  );
   return prisma;
 };
 

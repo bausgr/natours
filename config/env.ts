@@ -101,5 +101,14 @@ export const allowedOrigins = (): string[] => {
     process.env.NODE_ENV === 'production' ? [] : ['http://localhost:8000'];
   const base = process.env.BASE_URL;
   if (base && URL.canParse(base)) origins.push(new URL(base).origin);
+  // Vercel Preview deployments have their own host, which BASE_URL cannot match
+  if (process.env.VERCEL_ENV === 'preview') {
+    for (const host of [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+    ]) {
+      if (host) origins.push(`https://${host}`);
+    }
+  }
   return origins;
 };
