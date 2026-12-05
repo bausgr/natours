@@ -39,7 +39,7 @@ Requires Node 22 (`.nvmrc`) and a local PostgreSQL server.
 
 Names only; the values go in `.env`, which is never committed. `.env.example` is the template. The server checks them at startup (`config/env.ts`, a Zod schema) and exits listing what is missing or invalid.
 
-`NODE_ENV`, `PORT`, `BASE_URL` (public URL, no trailing slash, https in production; email links use it), `TRUST_PROXY` (number of proxies in front, default 0), `DATABASE_URL`, `JWT_SECRET` (at least 32 characters), `JWT_EXPIRES_IN`, `JWT_COOKIE_EXPIRES_IN` (days), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `EMAIL_FROM`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USERNAME`, `EMAIL_PASSWORD` (development SMTP), `BREVO_HOST`, `BREVO_PORT`, `BREVO_LOGIN`, `BREVO_PASSWORD` (production SMTP).
+`NODE_ENV`, `PORT`, `BASE_URL` (public URL, no trailing slash, https in production; email links use it), `TRUST_PROXY` (number of proxies in front, default 0), `DATABASE_URL`, `JWT_SECRET` (at least 32 characters), `JWT_EXPIRES_IN`, `JWT_COOKIE_EXPIRES_IN` (days), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `EMAIL_FROM`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USERNAME`, `EMAIL_PASSWORD` (development SMTP), `BREVO_HOST`, `BREVO_PORT`, `BREVO_LOGIN`, `BREVO_PASSWORD` (production SMTP), and on Vercel `BLOB_STORE_ID` (set by the Vercel Blob integration) with `BLOB_PUBLIC_URL` (the store's public URL, https, no trailing slash).
 
 ## Project structure
 
@@ -98,7 +98,7 @@ Tables: `users`, `tours`, `tour_locations`, `tour_guides`, `reviews`, `bookings`
 - Code: `routes/adminRoutes.ts`, `controllers/adminController.ts`, `views/admin/*.pug`, `public/admin/js/*.js`. Mockups: `docs/admin-mockups/`.
 
 **Uploads**
-- Profile photo and tour images: multer (memory, max 4 MB per file), the real format is checked with sharp (JPEG, PNG, WebP, GIF), then resized and saved as JPEG in `public/img/`.
+- Profile photo and tour images: multer (memory, max 4 MB per file), the real format is checked with sharp (JPEG, PNG, WebP, GIF), then resized and saved as JPEG: in `public/img/` locally, in a Vercel Blob store when `BLOB_STORE_ID` is set (Vercel's filesystem is read-only). Pages keep using `/img/...`: uploaded names are redirected to the Blob URL. The tour form shrinks images in the browser first (Vercel accepts 4.5 MB per request).
 
 **Email**
 - Welcome and password reset. HTML from Pug templates in `views/email/`, plain text via `html-to-text`.

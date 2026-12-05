@@ -5,7 +5,8 @@ import * as Tour from '../models/tourModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import * as factory from './handlerFactory.js';
 import AppError from '../utils/appError.js';
-import { assertImage, imageUpload } from '../utils/upload.js';
+import { assertImage, imageUpload, sharpInput } from '../utils/upload.js';
+import { saveImage } from '../utils/imageStorage.js';
 
 /*
 - UPLOAD ONE IMAGE: upload.single('photo')
@@ -17,12 +18,14 @@ export const uploadTourImages = imageUpload(4).fields([
   { name: 'images', maxCount: 3 },
 ]);
 
-const resizeTo = (buffer: Buffer, fileName: string) =>
-  sharp(buffer)
+const resizeTo = async (buffer: Buffer, fileName: string) => {
+  const jpeg = await sharp(buffer, sharpInput)
     .resize(2000, 1333)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
-    .toFile(`public/img/tours/${fileName}`);
+    .toBuffer();
+  await saveImage('tours', fileName, jpeg);
+};
 
 export const resizeTourImages = catchAsync(async (req, res, next) => {
   // No multipart upload (e.g. a JSON update): multer leaves req.files unset

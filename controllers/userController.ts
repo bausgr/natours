@@ -5,7 +5,8 @@ import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import * as factory from './handlerFactory.js';
 import { createSendToken, currentUser } from './authController.js';
-import { assertImage, imageUpload } from '../utils/upload.js';
+import { assertImage, imageUpload, sharpInput } from '../utils/upload.js';
+import { saveImage } from '../utils/imageStorage.js';
 
 //******** Upload Files using multer package (one photo, max 4 MB)
 export const uploadUserPhoto = imageUpload(1).single('photo');
@@ -14,11 +15,12 @@ export const resizeUserPhoto = catchAsync(async (req, res, next) => {
   if (!req.file) return next();
   await assertImage(req.file.buffer);
   req.file.filename = `user-${currentUser(req).id}-${Date.now()}.jpeg`;
-  await sharp(req.file.buffer)
+  const jpeg = await sharp(req.file.buffer, sharpInput) // image from memory
     .resize(500, 500)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
-    .toFile(`public/img/users/${req.file.filename}`); //Get image from memory
+    .toBuffer();
+  await saveImage('users', req.file.filename, jpeg);
 
   next();
 });

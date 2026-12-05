@@ -29,6 +29,7 @@
     "@babel/polyfill": "^7.12.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@vercel/blob": "^2.9.0",
     "@xterm/xterm": "^5.5.0",
     "axios": "^1.10.0",
     "bcrypt": "^6.0.0",

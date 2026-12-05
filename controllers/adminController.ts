@@ -17,7 +17,8 @@ import ApiFilters, {
 } from '../utils/apiFilters.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
-import { assertImage } from '../utils/upload.js';
+import { assertImage, sharpInput } from '../utils/upload.js';
+import { saveImage } from '../utils/imageStorage.js';
 import { ROLES } from '../schemas/user.js';
 import * as factory from './handlerFactory.js';
 import { currentUser } from './authController.js';
@@ -225,11 +226,12 @@ export const resizeUserPhoto = catchAsync(async (req, res, next) => {
   if (!factory.isValidId(id)) return next(new AppError('Invalid id', 400));
   await assertImage(req.file.buffer);
   const filename = `user-${id}-${Date.now()}.jpeg`;
-  await sharp(req.file.buffer)
+  const jpeg = await sharp(req.file.buffer, sharpInput)
     .resize(500, 500)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
-    .toFile(`public/img/users/${filename}`);
+    .toBuffer();
+  await saveImage('users', filename, jpeg);
   (req.body as Record<string, unknown>).photo = filename;
   next();
 });

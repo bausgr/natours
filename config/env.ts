@@ -60,6 +60,19 @@ const envSchema = z
         error:
           'STRIPE_WEBHOOK_SECRET is missing (whsec_... from stripe listen)',
       }),
+    // Vercel Blob (uploaded images). The Blob integration sets BLOB_STORE_ID
+    // (OIDC sign-in) or, on older setups, BLOB_READ_WRITE_TOKEN;
+    // BLOB_PUBLIC_URL is the store's public base URL.
+    BLOB_STORE_ID: z.string().optional(),
+    BLOB_READ_WRITE_TOKEN: z.string().optional(),
+    BLOB_PUBLIC_URL: z
+      .string()
+      .pipe(z.url({ error: 'BLOB_PUBLIC_URL is not a valid URL', abort: true }))
+      .refine((url) => url.startsWith('https://') && !url.endsWith('/'), {
+        error:
+          'BLOB_PUBLIC_URL must start with https:// and not end with a slash',
+      })
+      .optional(),
     TRUST_PROXY: z
       .string()
       .regex(/^\d*$/, {
@@ -67,6 +80,16 @@ const envSchema = z
       })
       .optional(),
   })
+  .refine(
+    (env) =>
+      !(env.BLOB_STORE_ID || env.BLOB_READ_WRITE_TOKEN) ||
+      Boolean(env.BLOB_PUBLIC_URL),
+    {
+      error:
+        'BLOB_PUBLIC_URL is missing (needed with BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN, e.g. https://<store>.public.blob.vercel-storage.com)',
+      when: () => true,
+    },
+  )
   .refine(
     (env) => {
       const base: unknown = env.BASE_URL;
